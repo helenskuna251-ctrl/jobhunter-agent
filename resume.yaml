@@ -1,0 +1,43 @@
+教育背景:
+  - 学历: 本科（专升本）
+    学校: 成都锦城学院
+    专业: 汽车服务工程
+    状态: 大四在读
+
+技能:
+  编程语言:
+    - Python
+  AI框架与工具:
+    - LangChain
+    - LangGraph
+    - FAISS
+    - Streamlit
+  核心能力:
+    - RAG（检索增强生成）
+    - ReAct Agent（手写实现）
+    - Prompt Engineering
+    - 多 Agent 编排
+    - API 调用与封装
+  其他工具:
+    - Git
+    - DeepSeek API
+
+项目经历:
+  - 名称: AutoRAG 智能问答系统
+    技术栈: Python, LangChain, FAISS
+    描述: >
+      基于 RAG 架构的智能问答系统，使用 FAISS 构建向量数据库，
+      实现文档检索与大模型结合的知识问答，支持多轮对话。
+
+  - 名称: LangGraph 多 Agent 客服系统
+    技术栈: Python, LangGraph
+    描述: >
+      基于 LangGraph 构建的 4 节点多 Agent 系统，实现客服场景下的
+      意图识别、工单分类、智能路由与自动回复。
+
+  - 名称: JobHunter Agent AI 求职助手
+    技术栈: Python（纯手写）
+    描述: >
+      不依赖任何框架，纯 Python 手写实现 ReAct Agent，
+      包含完整的 Thought-Action-Observation 循环和 function calling 工具调用。
+       基于 Streamlit 提供 Web 界面，支持 JD 匹配度分析、简历打分与打招呼话术生成。
