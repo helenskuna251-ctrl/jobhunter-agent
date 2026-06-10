@@ -75,10 +75,13 @@ def analyze_skill_gap(jd_text: str) -> str:
             clean = clean.split("```")[1].split("```")[0].strip()
         data = json.loads(clean)
 
-        gap_skills = [s["name"] for s in data.get("gap_skills", [])]
+        # 用 LLM 提取的岗位名作为来源，提取失败则降级用 JD 前 30 字
+        job_title = data.get("job_title", "") or jd_text[:30]
+        # 最多入库 5 个技能，与提示词中的数量约束配套（代码层兜底）
+        gap_skills = [s["name"] for s in data.get("gap_skills", [])][:5]
         if gap_skills:
             tracker = SkillTracker()
-            tracker.add_skills(gap_skills, source_jd=jd_text[:50])
+            tracker.add_skills(gap_skills, source_jd=job_title)
 
     except (json.JSONDecodeError, KeyError):
         pass  # JSON 解析失败不影响结果展示

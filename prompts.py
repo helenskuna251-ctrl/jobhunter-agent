@@ -110,6 +110,7 @@ SKILL_GAP_PROMPT = """请对比 JD 中要求的技能与求职者已有的技能
 
 ```json
 {{
+  "job_title": "从JD中提取的岗位名称，如：AI产品经理",
   "matched_skills": [
     {{"name": "技能名称", "level": "掌握程度描述"}}
   ],
@@ -117,7 +118,9 @@ SKILL_GAP_PROMPT = """请对比 JD 中要求的技能与求职者已有的技能
     {{"name": "技能名称", "priority": "高/中/低", "suggestion": "学习建议"}}
   ]
 }}
-```"""
+```
+
+注意：gap_skills 最多列出 5 个最关键的差距技能，按重要性从高到低排序。"""
 
 COMPANY_SEARCH_PROMPT = """请根据你的知识，提供以下公司的背景信息。
 
